@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#03070f;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'DM Sans',sans-serif;padding:24px}
+.card{width:960px;background:#060d18;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 40px 100px rgba(0,0,0,0.8)}
+.card-top{position:relative;display:grid;grid-template-columns:340px 1fr 220px;min-height:280px;overflow:hidden}
+.orange-bar{position:absolute;left:340px;top:0;width:5px;height:100%;background:#06b6d4;z-index:5}
+.left{position:relative;z-index:2;padding:22px 24px 20px;background:#060d18}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:2px;border:2px solid #06b6d4;padding:1px 6px;border-radius:4px}
+.brand-tagline{font-size:9px;color:#a0bacb;letter-spacing:3px;text-transform:uppercase}
+.port-label{font-size:9px;color:#06b6d4;letter-spacing:4px;text-transform:uppercase;margin-bottom:4px}
+.name{font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:0.88;color:#fff;letter-spacing:2px;margin-bottom:10px}
+.name span{color:#06b6d4;display:block}
+.desc{font-size:11px;color:#a0bacb;line-height:1.6;max-width:280px;margin-bottom:14px}
+.skills{display:flex;gap:0}
+.skill-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-right:12px;margin-right:12px;border-right:1px solid #0a2035}
+.skill-item:last-child{border-right:none}
+.skill-icon{color:#06b6d4;font-size:13px}
+.skill-title{font-size:8px;font-weight:600;color:#fff;letter-spacing:1px;text-transform:uppercase}
+.skill-sub{font-size:7px;color:#06b6d4;letter-spacing:1px;text-transform:uppercase}
+.middle{position:relative;z-index:2;padding:22px 28px;background:#081020;display:flex;flex-direction:column;justify-content:space-between}
+.middle-top{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.stat-box{background:#060d18;border-radius:10px;padding:14px 16px;border:1px solid #0a2035;position:relative;overflow:hidden}
+.stat-box::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:#06b6d4;border-radius:3px 0 0 3px}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:#06b6d4;line-height:1}
+.stat-label{font-size:9px;color:#a0bacb;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.skill-bars{display:flex;flex-direction:column;gap:8px}
+.skill-bar-item{display:flex;flex-direction:column;gap:3px}
+.skill-bar-label{display:flex;justify-content:space-between;align-items:center}
+.skill-bar-name{font-size:9px;color:#bac9ce;letter-spacing:1px;text-transform:uppercase;font-weight:500}
+.skill-bar-pct{font-size:9px;color:#06b6d4;font-weight:600}
+.bar-track{height:4px;background:#0a2035;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#06b6d4,#22d3ee);border-radius:2px}
+.right-col{position:relative;z-index:2;background:#060d18;display:flex;flex-direction:column;align-items:center;padding:20px 16px;gap:14px}
+.right-col::before{content:'';position:absolute;top:0;right:0;width:100%;height:100%;background:#06b6d4;clip-path:polygon(60% 0%,100% 0%,100% 100%,40% 100%);z-index:0;opacity:0.08}
+.photo-ring{width:140px;height:140px;border-radius:50%;border:3px solid #06b6d4;overflow:hidden;box-shadow:0 0 0 5px #060d18,0 0 30px rgba(6,182,212,0.4);background:#0a2035;position:relative;z-index:1;flex-shrink:0}
+.photo-ring img{width:100%;height:100%;object-fit:cover;object-position:center 10%}
+.availability{position:relative;z-index:1;background:#081020;border:1px solid #0a2035;border-radius:8px;padding:10px 14px;width:100%;text-align:center}
+.avail-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#06b6d4;margin-right:5px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.avail-text{font-size:9px;color:#afc3c9;letter-spacing:1px;text-transform:uppercase;font-weight:500}
+.avail-sub{font-size:8px;color:#5d7b97;margin-top:3px}
+.social-row{position:relative;z-index:1;display:flex;gap:8px}
+.social-btn{width:32px;height:32px;border-radius:8px;background:#091525;border:1px solid #0a2035;display:flex;align-items:center;justify-content:center;color:#8ca9bb;font-size:15px;text-decoration:none;transition:all 0.2s}
+.social-btn:hover{background:#06b6d4;color:#fff;border-color:#06b6d4}
+.info-bar{background:#081020;padding:14px 24px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px;border-top:1px solid #0a2035}
+.section-label{font-size:8px;color:#06b6d4;letter-spacing:3px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.about-text{font-size:10px;color:#70818d;line-height:1.7}
+.contact-item{display:flex;align-items:center;gap:7px;font-size:10px;color:#9eb7be;margin-bottom:5px}
+.contact-item i{color:#06b6d4;font-size:13px}
+.signature{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;color:#fff;margin-bottom:3px}
+.sig-sub{font-size:8px;color:#a0bacb;letter-spacing:2px;text-transform:uppercase;line-height:1.6}
+.sig-sub strong{color:#06b6d4;font-weight:500}
+.tools-row{background:#04090f;padding:10px 24px;display:flex;align-items:center;gap:12px;border-top:1px solid #091525}
+.tools-label{font-size:7px;color:#fff;letter-spacing:2px;text-transform:uppercase;background:#06b6d4;padding:6px 10px;border-radius:5px;white-space:nowrap}
+.tools-icons{display:flex;gap:6px;align-items:center;flex:1}
+.tool-badge{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.quote-block{border-left:2px solid #06b6d4;padding-left:10px;max-width:180px}
+.quote-text{font-size:8px;color:#607b94;line-height:1.7;font-style:italic}
+.quote-author{font-size:8px;color:#06b6d4;margin-top:3px}
+
+/* ===== THEME SELECTOR ===== */
+.theme-selector{
+  position:fixed;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  z-index:1000;
+  padding:10px 0 10px 0;
+}
+.theme-dot{
+  width:44px;
+  height:44px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  position:relative;
+  border-radius:0 10px 10px 0;
+  transition:all 0.25s cubic-bezier(.4,0,.2,1);
+  text-decoration:none;
+  overflow:hidden;
+  border:none;
+  padding:0;
+}
+.theme-dot::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  opacity:0.18;
+  transition:opacity 0.25s;
+}
+.theme-dot:hover{
+  width:56px;
+  box-shadow:4px 0 20px rgba(0,0,0,0.5);
+}
+.theme-dot:hover::before{opacity:0.35}
+.theme-dot:hover .dot-label{opacity:1;transform:translateX(0)}
+.theme-dot.active{
+  width:56px;
+  box-shadow:4px 0 24px rgba(0,0,0,0.6);
+}
+.theme-dot.active::after{
+  content:'';
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:3px;
+  height:60%;
+  border-radius:3px 0 0 3px;
+  background:#fff;
+  opacity:0.8;
+}
+.dot-swatch{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.5);
+  flex-shrink:0;
+  position:relative;
+  z-index:1;
+  box-shadow:0 0 8px rgba(0,0,0,0.4);
+}
+.dot-label{
+  position:absolute;
+  left:100%;
+  top:50%;
+  transform:translateY(-50%) translateX(-6px);
+  background:rgba(10,10,20,0.92);
+  color:#fff;
+  font-size:9px;
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  white-space:nowrap;
+  padding:4px 10px;
+  border-radius:0 6px 6px 0;
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.2s;
+  z-index:10;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== THEME SELECTOR SIDEBAR ===== -->
+<div class="theme-selector">
+
+  <!-- 1. Orange (current) -->
+  <a href="index.html" class="theme-dot" style="background:linear-gradient(135deg,#1a1000,#3a2000)">
+    <div class="dot-swatch" style="background:#f97316;border-color:rgba(249,115,22,0.6);box-shadow:0 0 10px rgba(249,115,22,0.5)"></div>
+    <span class="dot-label">Orange</span>
+  </a>
+
+  <!-- 2. Golden Hour -->
+  <a href="Emerald_Night.html" class="theme-dot" style="background:linear-gradient(135deg,#12100200,#2a2005)">
+    <div class="dot-swatch" style="background:#10b981;border-color:#10b981b6;box-shadow:0 0 10px rgba(234,179,8,0.5)"></div>
+    <span class="dot-label">Gold</span>
+  </a>
+
+  <!-- 3. Emerald -->
+  <a href="Royal_Violet.html" class="theme-dot" style="background:linear-gradient(135deg,#030a05,#0e2018)">
+    <div class="dot-swatch" style="background:#8b5cf6;border-color:rgba(139,92,246,0.6);box-shadow:0 0 10px rgba(139,92,246,0.5)"></div>
+    <span class="dot-label">Emerald</span>
+  </a>
+
+  <!-- 4. Violet -->
+  <a href="Crimson_Steel.html" class="theme-dot" style="background:linear-gradient(135deg,#05030f,#1a1030)">
+    <div class="dot-swatch" style="background:#ef4444;border-color:rgba(239,68,68,0.6);box-shadow:0 0 10px rgba(239,68,68,0.5)"></div>
+    <span class="dot-label">Violet</span>
+  </a>
+
+  <!-- 5. Crimson -->
+  <a href="Cyan_Frost.html" class="theme-dot active" style="background:linear-gradient(135deg,#0a0303,#2a0c0c)">
+    <div class="dot-swatch" style="background:#06b6d4;border-color:rgba(6,182,212,0.6);box-shadow:0 0 10px rgba(6,182,212,0.5)"></div>
+    <span class="dot-label">Crimson</span>
+  </a>
+
+  <!-- 6. Cyan -->
+  <a href="Golden_Hour.html" class="theme-dot" style="background:linear-gradient(135deg,#03070f,#0a2035)">
+    <div class="dot-swatch" style="background:#eab308;border-color:rgba(234,179,8,0.6);box-shadow:0 0 10px rgba(234,179,8,0.5)"></div>
+    <span class="dot-label">Cyan</span>
+  </a>
+
+</div>
+<!-- ===== END THEME SELECTOR ===== -->
+
+<div class="card">
+  <div class="card-top">
+    <div class="orange-bar"></div>
+    <div class="left">
+      <div class="brand">
+        <div class="brand-logo">AA</div>
+        <div class="brand-tagline">Creative &bull; Modern &bull; Professional</div>
+      </div>
+      <div class="port-label">Portfolio</div>
+      <div class="name">Abdalla<span>Ali</span></div>
+      <div class="desc">I create beautiful designs and build modern, user-friendly websites.</div>
+      <div class="skills">
+        <div class="skill-item"><i class="ti ti-vector-triangle skill-icon"></i><div class="skill-title">Graphic</div><div class="skill-sub">Designer</div></div>
+        <div class="skill-item"><i class="ti ti-code skill-icon"></i><div class="skill-title">Web</div><div class="skill-sub">Dev</div></div>
+        <div class="skill-item"><i class="ti ti-layout skill-icon"></i><div class="skill-title">Frontend</div><div class="skill-sub">Dev</div></div>
+      </div>
+    </div>
+    <div class="middle">
+      <div class="middle-top">
+        <div class="stat-box"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-box"><div class="stat-num">50+</div><div class="stat-label">Projects Done</div></div>
+        <div class="stat-box"><div class="stat-num">20+</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-box"><div class="stat-num">5★</div><div class="stat-label">Client Rating</div></div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item"><div class="skill-bar-label"><span class="skill-bar-name">UI/UX Design</span><span class="skill-bar-pct">90%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label"><span class="skill-bar-name">Frontend Dev</span><span class="skill-bar-pct">85%</span></div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label"><span class="skill-bar-name">Graphic Design</span><span class="skill-bar-pct">95%</span></div><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+      </div>
+    </div>
+    <div class="right-col">
+      <div class="photo-ring"><img src="blue_dark.png" alt=""></div>
+      <div class="availability">
+        <div><span class="avail-dot"></span><span class="avail-text">Available for Work</span></div>
+        <div class="avail-sub">Open to freelance projects</div>
+      </div>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.facebook.com/profile.php?id=61586453293377"><i class="ti ti-brand-facebook"></i></a>
+        <a class="social-btn" href="#"><i class="ti ti-brand-dribbble"></i></a>
+        <a class="social-btn" href="https://www.linkedin.com/in/abdalla-ali-9297293b4/"><i class="ti ti-brand-linkedin"></i></a>
+        <a class="social-btn" href="https://github.com/MRALI2005325/"><i class="ti ti-brand-github"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="info-bar">
+    <div>
+      <div class="section-label"><i class="ti ti-user"></i> About Me</div>
+      <div class="about-text">I am a passionate and detail-oriented designer and developer who loves turning ideas into visuals and interactive experiences.</div>
+    </div>
+    <div>
+      <div class="section-label">Contact Me</div>
+      <div class="contact-item"><i class="ti ti-user-circle"></i> MDesigner</div>
+      <div class="contact-item"><i class="ti ti-phone"></i> +252 618922008</div>
+      <div class="contact-item"><i class="ti ti-mail"></i> mraliabdi7.a@gmail.com</div>
+    </div>
+    <div>
+      <div class="signature">Abdalla Ali</div>
+      <div class="sig-sub">Let's build something<br><strong>Amazing Together.</strong></div>
+    </div>
+  </div>
+  <div class="tools-row">
+    <div class="tools-label">Tools I Use</div>
+    <div class="tools-icons">
+      <div class="tool-badge" style="background:#31a8ff">Ps</div>
+      <div class="tool-badge" style="background:#ff9a00">Ai</div>
+      <div class="tool-badge" style="background:#470137">Xd</div>
+      <div class="tool-badge" style="background:#a259ff">Fg</div>
+      <div class="tool-badge" style="background:#e54c21">H5</div>
+      <div class="tool-badge" style="background:#264de4">C3</div>
+      <div class="tool-badge" style="background:#f0db4f;color:#333">JS</div>
+      <div class="tool-badge" style="background:#61dafb;color:#222">Re</div>
+    </div>
+    <div class="quote-block">
+      <div class="quote-text">"Design is not just what it looks like and feels like. Design is how it works."</div>
+      <div class="quote-author">— Steve Jobs</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
